@@ -1,0 +1,4 @@
+name: happy-new-year
+version: '1.0-SNAPSHOT'
+main: com.daedyu.happyNewYear.HappyNewYear
+api-version: '1.21'
