@@ -26,14 +26,13 @@ class HappyNewYear : JavaPlugin(), Listener {
     private val testMonth = 12
     private val testDay = 31
     private val testHour = 2
-    private val testMinute = 40
+    private val testMinute = 49
 
     override fun onEnable() {
         logger.info("플러그인이 활성화되었습니다")
 
         server.pluginManager.registerEvents(this, this)
 
-        // 1초마다 실행
         server.scheduler.runTaskTimer(this, Runnable {
             syncWorldTime()
             checkNewYear2026()
@@ -45,9 +44,6 @@ class HappyNewYear : JavaPlugin(), Listener {
 
         val totalSeconds = now.hour * 3600 + now.minute * 60 + now.second
 
-        // 86400초 = 24000 tick
-        // 실제 시간 0시(자정) = 마인크래프트 18000 tick (자정)
-        // 실제 시간 6시(아침) = 마인크래프트 0 tick (일출)
         val minecraftTime = (((totalSeconds / 86400.0) * 24000) - 6000).toLong()
 
         for (world: World in server.worlds) {
@@ -116,8 +112,8 @@ class HappyNewYear : JavaPlugin(), Listener {
             
             server.onlinePlayers.forEach { player ->
                 val title = Component.text(remainingSeconds.toString(), NamedTextColor.YELLOW)
-                val subtitle = Component.text("초 남았습니다!", NamedTextColor.WHITE)
-                
+                val subtitle = Component.text("", NamedTextColor.WHITE)
+
                 player.showTitle(
                     Title.title(
                         title,
